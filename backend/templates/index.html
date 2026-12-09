@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripWise | Travel Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .place-modal[hidden] { display: none !important; }
+        .place-modal { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(18, 17, 39, .66); }
+        .place-modal-panel { width: min(680px, 100%); max-height: 88vh; overflow: auto; background: #fff; color: #242238; border-radius: 18px; padding: 24px; box-shadow: 0 20px 70px rgba(0,0,0,.25); }
+        .place-modal-header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
+        .place-modal-header h3 { margin:0; font-size:22px; }
+        .modal-close { border:0; background:#f0eff5; border-radius:50%; width:36px; height:36px; cursor:pointer; font-size:20px; }
+        .place-tabs { display:flex; gap:8px; margin:14px 0 18px; }
+        .place-tab { border:1px solid #dddce7; background:#fff; border-radius:10px; padding:10px 14px; cursor:pointer; font-weight:600; }
+        .place-tab.active { background:#e8f7f2; border-color:#45b99a; color:#168b70; }
+        .place-modal input, .place-modal textarea { width:100%; box-sizing:border-box; border:1px solid #dedde7; border-radius:10px; padding:12px; font:inherit; margin:6px 0 13px; }
+        .place-modal textarea { min-height:82px; resize:vertical; }
+        .place-results { display:grid; gap:9px; margin-top:12px; }
+        .place-result { border:1px solid #e5e4ec; border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+        .place-result p { margin:4px 0 0; color:#777589; font-size:13px; }
+        .place-result button, .add-place-btn, .remove-place-btn, .modal-primary { border:0; border-radius:9px; padding:9px 13px; cursor:pointer; font-weight:600; }
+        .place-result button, .add-place-btn, .modal-primary { background:#172039; color:#fff; }
+        .add-place-btn { margin-top:14px; background:#e8f7f2; color:#168b70; border:1px solid #bce8da; }
+        .remove-place-btn { background:#fff0f0; color:#bb4141; padding:7px 10px; }
+        .activity-editor-actions { display:flex; align-items:center; gap:10px; }
+        .custom-place-note { color:#777589; font-size:12px; }
+        .modal-message { color:#b33b3b; font-size:13px; min-height:18px; }
+        @media (max-width:600px) { .place-modal-panel { padding:17px; } .place-result { align-items:flex-start; flex-direction:column; } }
+    </style>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">✈</span>
+            <h2>TripWise</h2>
+            <small>TRAVEL SMARTER</small>
+        </div>
+        <nav>
+            <a class="nav-item active" href="#dashboard" id="navDashboard">▦ Dashboard</a>
+            <a class="nav-item" href="#explore" id="navExplore">⌖ Explore</a>
+            <a class="nav-item" href="#planner" id="navPlanner">✈ Plan a Trip</a>
+            <a class="nav-item" href="#itinerary" id="navItinerary">▤ My Itinerary</a>
+            <a class="nav-item" href="#savedPlaces" id="navSaved">♡ Saved Places</a>
+            <a class="nav-item" href="#profile" id="navProfile">👤 Profile</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a class="nav-item" href="#settings" id="navSettings">⚙ Settings</a>
+            <p>Made for explorers.</p>
+            <small>TRIPWISE © 2026</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <span class="top-label">YOUR PERSONAL TRAVEL ASSISTANT</span>
+                <h2>Explore <span>the world.</span></h2>
+            </div>
+            <div class="top-actions">
+                <span class="status">● Ready to explore</span>
+                <div class="avatar">T</div>
+            </div>
+        </header>
+
+        <section id="dashboard" class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">✦ YOUR NEXT ADVENTURE AWAITS</span>
+                <h1>Travel more.<br>Worry less.</h1>
+                <p>Discover amazing destinations and create personalized travel plans with TripWise AI.</p>
+                <a href="#planner" class="primary-btn">Plan your trip ↗</a>
+            </div>
+        </section>
+
+        <section id="explore" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Popular destinations</h2>
+                    <p>Places waiting to be explored</p>
+                </div>
+                <span class="section-link">Explore destinations →</span>
+            </div>
+            <div class="destination-grid">
+                <article class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=700" alt="Goa beach">
+                    <div class="destination-info"><div><h3>Goa, India</h3><p>Beaches · Adventure · Nightlife</p></div><span class="arrow">↗</span></div>
+                </article>
+                <article class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=700" alt="Bengaluru">
+                    <div class="destination-info"><div><h3>Bengaluru, India</h3><p>Nature · Culture · Sightseeing</p></div><span class="arrow">↗</span></div>
+                </article>
+                <article class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=700" alt="Mysuru">
+                    <div class="destination-info"><div><h3>Mysuru, India</h3><p>Heritage · Temples · Culture</p></div><span class="arrow">↗</span></div>
+                </article>
+            </div>
+
+            <div class="explore-browser" style="margin-top:24px;">
+                <div class="explore-controls">
+                    <input type="text" id="exploreSearch" class="explore-input" placeholder="Search attractions by name or city...">
+                    <select id="exploreDestFilter" class="explore-select">
+                        <option value="">All Destinations</option>
+                    </select>
+                </div>
+                <div class="explore-chips" id="exploreCategoryChips">
+                    <button type="button" class="chip-btn active" data-cat="All">All</button>
+                    <button type="button" class="chip-btn" data-cat="Nature">Nature</button>
+                    <button type="button" class="chip-btn" data-cat="Adventure">Adventure</button>
+                    <button type="button" class="chip-btn" data-cat="Beaches">Beaches</button>
+                    <button type="button" class="chip-btn" data-cat="History">Historical places</button>
+                    <button type="button" class="chip-btn" data-cat="Temple">Temples</button>
+                    <button type="button" class="chip-btn" data-cat="Museum">Museums</button>
+                    <button type="button" class="chip-btn" data-cat="Sightseeing">Sightseeing</button>
+                </div>
+                <div id="exploreAttractionsGrid" class="attractions-grid">
+                    <p class="ps-muted">Loading attractions...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="planner" class="section planner-section">
+            <div class="section-heading">
+                <div><h2>Plan your journey</h2><p>Tell us what your perfect trip looks like.</p></div>
+                <span class="ai-tag">✦ AI POWERED</span>
+            </div>
+
+            <form id="tripForm">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="destination">Where do you want to go?</label>
+                        <select id="destination" required><option value="">Loading destinations...</option></select>
+                        <small id="destinationCount"></small>
+                    </div>
+                    <div class="field">
+                        <label for="startDate">Start date</label>
+                        <input type="date" id="startDate" name="startDate" required>
+                    </div>
+                    <div class="field">
+                        <label for="endDate">End date</label>
+                        <input type="date" id="endDate" name="endDate" required>
+                    </div>
+                    <div class="field">
+                        <label for="travellers">Number of travellers</label>
+                        <input type="number" id="travellers" min="1" max="100" value="2" required>
+                    </div>
+                    <div class="field">
+                        <label for="budget">Total trip budget (₹)</label>
+                        <input type="number" id="budget" min="0" value="10000" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="group-label">Who's travelling with you?</label>
+                    <div class="companion-grid">
+                        <label class="choice-card"><input type="radio" name="companion" value="Friends" checked><span class="choice-icon">👥</span><strong>Friends</strong></label>
+                        <label class="choice-card"><input type="radio" name="companion" value="Family"><span class="choice-icon">👨‍👩‍👧</span><strong>Family</strong></label>
+                        <label class="choice-card"><input type="radio" name="companion" value="Couple"><span class="choice-icon">❤️</span><strong>Couple</strong></label>
+                        <label class="choice-card"><input type="radio" name="companion" value="Solo"><span class="choice-icon">🎒</span><strong>Solo</strong></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="group-label">What experiences do you enjoy?</label>
+                    <div class="interest-grid">
+                        <label><input type="checkbox" value="Trekking"> 🥾 Trekking</label>
+                        <label><input type="checkbox" value="Beaches"> 🏖 Beaches</label>
+                        <label><input type="checkbox" value="Temples"> 🛕 Temples</label>
+                        <label><input type="checkbox" value="Sightseeing"> 🏛 Sightseeing</label>
+                        <label><input type="checkbox" value="Adventure"> 🪂 Adventure</label>
+                        <label><input type="checkbox" value="Wildlife"> 🐘 Wildlife</label>
+                        <label><input type="checkbox" value="Food"> 🍜 Food</label>
+                        <label><input type="checkbox" value="Shopping"> 🛍 Shopping</label>
+                        <label><input type="checkbox" value="Nature"> 🌿 Nature</label>
+                        <label><input type="checkbox" value="History"> 🏰 History</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="generate-btn" id="generateBtn">✦ Generate My Travel Plan</button>
+                <p class="form-note">Personalized recommendations powered by TripWise AI</p>
+            </form>
+        </section>
+
+        <section id="itinerary" class="section results-section">
+            <div id="results">
+                <div class="empty-state">
+                    <div class="empty-icon">✈</div>
+                    <h3>Your next adventure starts here</h3>
+                    <p>Complete your travel preferences and generate your personalized itinerary.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile" class="section" style="display:none;">
+            <div class="section-heading">
+                <div>
+                    <h2>👤 My Profile</h2>
+                    <p>Manage your personal details and view your travel stats.</p>
+                </div>
+                <button type="button" class="secondary-btn back-dashboard-btn">← Back to Dashboard</button>
+            </div>
+            <div class="ps-grid">
+                <div class="ps-card profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profileAvatar">TW</div>
+                        <div>
+                            <h3 id="profileDisplayName">TripWise Traveller</h3>
+                            <p id="profileDisplayEmail" class="ps-muted">traveller@tripwise.local</p>
+                        </div>
+                    </div>
+                    <div id="profileViewMode">
+                        <p><strong>Phone:</strong> <span id="profileDisplayPhone">Not provided</span></p>
+                        <p><strong>Bio:</strong> <span id="profileDisplayBio">Exploring India one itinerary at a time.</span></p>
+                        <button type="button" id="editProfileBtn" class="primary-btn" style="margin-top:14px;">Edit Profile</button>
+                    </div>
+                    <form id="profileEditForm" style="display:none; margin-top:14px;">
+                        <div class="ps-field"><label for="profName">Full Name</label><input type="text" id="profName" required></div>
+                        <div class="ps-field"><label for="profEmail">Email Address</label><input type="email" id="profEmail" required></div>
+                        <div class="ps-field"><label for="profPhone">Phone Number (optional)</label><input type="tel" id="profPhone" placeholder="+91 98765 43210"></div>
+                        <div class="ps-field"><label for="profBio">Short Bio (optional)</label><textarea id="profBio" rows="2"></textarea></div>
+                        <div class="ps-actions">
+                            <button type="submit" class="primary-btn">Save Changes</button>
+                            <button type="button" id="cancelProfileBtn" class="secondary-btn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="ps-card">
+                    <h3>Travel Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box"><span class="stat-num" id="statTotalTrips">0</span><span class="stat-label">Total Trips Planned</span></div>
+                        <div class="stat-box"><span class="stat-num" id="statFavDest">—</span><span class="stat-label">Favourite Destination</span></div>
+                        <div class="stat-box"><span class="stat-num" id="statDestCount">0</span><span class="stat-label">Destinations Explored</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings" class="section" style="display:none;">
+            <div class="section-heading">
+                <div>
+                    <h2>⚙ Settings</h2>
+                    <p>Customize your TripWise preferences (saved locally in your browser).</p>
+                </div>
+                <button type="button" class="secondary-btn back-dashboard-btn">← Back to Dashboard</button>
+            </div>
+            <div class="ps-grid">
+                <div class="ps-card">
+                    <h3>Account Settings</h3>
+                    <div class="ps-field"><label for="setAccName">Display Name</label><input type="text" id="setAccName"></div>
+                    <div class="ps-field"><label for="setAccEmail">Email Address</label><input type="email" id="setAccEmail"></div>
+                    <p class="ps-muted" style="font-size:12px;">Note: TripWise runs locally without user authentication; account details are stored in browser localStorage.</p>
+                </div>
+                <div class="ps-card">
+                    <h3>Preferences</h3>
+                    <div class="ps-field">
+                        <label for="setPrefType">Preferred Travel Type</label>
+                        <select id="setPrefType">
+                            <option value="Sightseeing">Sightseeing</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Beaches">Beaches</option>
+                            <option value="Nature">Nature</option>
+                            <option value="History">History</option>
+                            <option value="Temples">Temples</option>
+                        </select>
+                    </div>
+                    <div class="ps-field"><label for="setDefTravellers">Default Number of Travellers</label><input type="number" id="setDefTravellers" min="1" max="100" value="2"></div>
+                    <div class="ps-field">
+                        <label for="setCurrency">Preferred Currency</label>
+                        <select id="setCurrency">
+                            <option value="INR">INR (₹)</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                        </select>
+                    </div>
+                    <div class="ps-field">
+                        <label for="setTheme">Theme</label>
+                        <select id="setTheme">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="ps-card">
+                    <h3>Notifications</h3>
+                    <label class="toggle-row"><span>Travel notifications</span><input type="checkbox" id="setNotifTravel" checked></label>
+                    <label class="toggle-row"><span>Trip reminders</span><input type="checkbox" id="setNotifReminders" checked></label>
+                    <button type="button" id="saveSettingsBtn" class="primary-btn" style="margin-top:14px;">Save Settings</button>
+                    <span id="settingsSavedMsg" class="ps-muted" style="margin-left:10px;display:none;">Saved!</span>
+                </div>
+                <div class="ps-card">
+                    <h3>Other</h3>
+                    <p><strong>About TripWise:</strong> AI-powered Indian travel planner powered by IBM watsonx Orchestrate and a verified attractions dataset.</p>
+                    <p style="margin-top:10px;"><strong>Privacy Policy:</strong> Your profile and preferences are stored locally in your browser. Trip queries are sent to the TripWise backend solely to generate your itinerary.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="savedPlaces" class="section" style="display:none;">
+            <div class="section-heading">
+                <div>
+                    <h2>♡ Saved Places</h2>
+                    <p>Your favourite attractions, synced with Explore and your itinerary.</p>
+                </div>
+                <button type="button" class="secondary-btn back-dashboard-btn">← Back to Dashboard</button>
+            </div>
+            <div class="explore-controls">
+                <input type="text" id="savedSearch" class="explore-input" placeholder="Search saved places...">
+                <select id="savedCatFilter" class="explore-select">
+                    <option value="All">All Categories</option>
+                    <option value="Nature">Nature</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Beaches">Beaches</option>
+                    <option value="History">Historical places</option>
+                    <option value="Temple">Temples</option>
+                    <option value="Museum">Museums</option>
+                    <option value="Sightseeing">Sightseeing</option>
+                </select>
+            </div>
+            <div id="savedPlacesGrid" class="attractions-grid"></div>
+        </section>
+
+        <footer>
+            <div class="brand-footer">✈ TripWise</div>
+            <p>Travel smarter. Explore further.</p>
+            <small>Powered by IBM watsonx Orchestrate</small>
+        </footer>
+    </main>
+</div>
+
+<!-- The modal is populated by script.js when the user clicks Add Place. -->
+<div id="placeModal" class="place-modal" hidden></div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

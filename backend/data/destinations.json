@@ -1,0 +1,171 @@
+
+{
+  "Goa": {
+    "state": "Goa",
+    "places": [
+      {
+        "name": "Baga Beach",
+        "category": "Beaches",
+        "tags": ["Beaches", "Adventure"],
+        "companions": ["Friends", "Couple", "Solo"],
+        "duration_hours": 2,
+        "entry_cost_per_person": 200,
+        "description": "Popular beach for water sports and nightlife."
+      },
+      {
+        "name": "Fort Aguada",
+        "category": "Sightseeing",
+        "tags": ["Sightseeing", "History"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 2,
+        "entry_cost_per_person": 50,
+        "description": "Historic Portuguese fort with beautiful sea views."
+      },
+      {
+        "name": "Calangute Beach",
+        "category": "Beaches",
+        "tags": ["Beaches", "Adventure"],
+        "companions": ["Friends", "Family", "Couple"],
+        "duration_hours": 2,
+        "entry_cost_per_person": 150,
+        "description": "A popular beach with activities and restaurants."
+      },
+      {
+        "name": "Dudhsagar Falls",
+        "category": "Nature",
+        "tags": ["Nature", "Adventure", "Trekking"],
+        "companions": ["Friends", "Solo"],
+        "duration_hours": 5,
+        "entry_cost_per_person": 500,
+        "description": "Spectacular waterfall surrounded by greenery."
+      },
+      {
+        "name": "Basilica of Bom Jesus",
+        "category": "Temples",
+        "tags": ["Sightseeing", "Culture", "History"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 1,
+        "entry_cost_per_person": 0,
+        "description": "Famous historic church in Old Goa."
+      },
+      {
+        "name": "Anjuna Flea Market",
+        "category": "Shopping",
+        "tags": ["Shopping", "Food"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 2,
+        "entry_cost_per_person": 0,
+        "description": "Local shopping experience with food and souvenirs."
+      },
+      {
+        "name": "Palolem Beach",
+        "category": "Beaches",
+        "tags": ["Beaches", "Nature"],
+        "companions": ["Family", "Couple", "Solo"],
+        "duration_hours": 3,
+        "entry_cost_per_person": 0,
+        "description": "Scenic and relatively peaceful beach."
+      }
+    ]
+  },
+  "Bengaluru": {
+    "state": "Karnataka",
+    "places": [
+      {
+        "name": "Lalbagh Botanical Garden",
+        "category": "Nature",
+        "tags": ["Nature", "Sightseeing"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 2,
+        "entry_cost_per_person": 50,
+        "description": "Famous botanical garden with beautiful greenery."
+      },
+      {
+        "name": "Bangalore Palace",
+        "category": "Sightseeing",
+        "tags": ["History", "Sightseeing"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 2,
+        "entry_cost_per_person": 250,
+        "description": "Historic palace with impressive architecture."
+      },
+      {
+        "name": "Cubbon Park",
+        "category": "Nature",
+        "tags": ["Nature", "Sightseeing"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 2,
+        "entry_cost_per_person": 0,
+        "description": "Green public park ideal for relaxing and walking."
+      },
+      {
+        "name": "ISKCON Temple",
+        "category": "Temples",
+        "tags": ["Temples", "Culture"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 2,
+        "entry_cost_per_person": 0,
+        "description": "Popular spiritual and cultural destination."
+      },
+      {
+        "name": "Vidhana Soudha",
+        "category": "Sightseeing",
+        "tags": ["Sightseeing", "History"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 1,
+        "entry_cost_per_person": 0,
+        "description": "Iconic landmark of Bengaluru."
+      },
+      {
+        "name": "Bannerghatta Biological Park",
+        "category": "Wildlife",
+        "tags": ["Wildlife", "Nature", "Adventure"],
+        "companions": ["Friends", "Family", "Solo"],
+        "duration_hours": 4,
+        "entry_cost_per_person": 300,
+        "description": "Wildlife park with safari and nature experiences."
+      }
+    ]
+  },
+  "Mysuru": {
+    "state": "Karnataka",
+    "places": [
+      {
+        "name": "Mysore Palace",
+        "category": "Sightseeing",
+        "tags": ["History", "Sightseeing"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 2,
+        "entry_cost_per_person": 120,
+        "description": "Magnificent royal palace with historic architecture."
+      },
+      {
+        "name": "Chamundi Hills",
+        "category": "Temples",
+        "tags": ["Temples", "Nature", "Sightseeing"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 2,
+        "entry_cost_per_person": 0,
+        "description": "Hilltop temple and scenic viewpoint."
+      },
+      {
+        "name": "Brindavan Gardens",
+        "category": "Nature",
+        "tags": ["Nature", "Sightseeing"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 2,
+        "entry_cost_per_person": 50,
+        "description": "Beautiful gardens and musical fountain."
+      },
+      {
+        "name": "St. Philomena's Church",
+        "category": "Sightseeing",
+        "tags": ["Culture", "History", "Sightseeing"],
+        "companions": ["Friends", "Family", "Couple", "Solo"],
+        "duration_hours": 1,
+        "entry_cost_per_person": 0,
+        "description": "Historic church with impressive architecture."
+      }
+    ]
+  }
+}
